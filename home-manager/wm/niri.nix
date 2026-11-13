@@ -4,7 +4,7 @@ let
   graphicalFileManager = "dolphin";
   browser = "firefox";
   menu = "env DRI_PRIME=1 wofi --gtk-dark --show drun";
-  passwordManager = "1password";
+  passwordManager = "1password --silent";
   wallpaper = "/home/ellychan/Documents/Images/neko_ruby.png";
 in
 {
@@ -14,7 +14,7 @@ in
   xdg.configFile."niri/config.kdl".text = ''
     environment {
         XCURSOR_THEME "capitaine-cursors"
-        XCURSOR_SIZE "64"
+        XCURSOR_SIZE "48"
     }
 
     output "DP-1" {
@@ -60,49 +60,41 @@ in
 
     prefer-no-csd
 
-    workspace "main" {
-        open-on-output "DP-1"
-    }
-    workspace "browser" {
-        open-on-output "DP-1"
-    }
-    workspace "sec" {
-        open-on-output "DP-1"
-    }
     workspace "discord" {
         open-on-output "DP-2"
     }
-    workspace "obsidian"
-    workspace "spotify"
+    workspace "spotify" {
+        open-on-output "DP-2"
+    }
 
     spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
     spawn-at-startup "sh" "-c" "awww-daemon & sleep 0.5 && awww img ${wallpaper} --resize fit --transition-type none"
     spawn-at-startup "waybar"
     spawn-at-startup "spotify"
-    spawn-at-startup "discord"
     spawn-at-startup "blueman-applet"
-    spawn-at-startup "${terminal}"
     spawn-at-startup "${browser}"
     spawn-at-startup "${passwordManager}"
 
-    {
+    // Startup windows land on the main monitor, except the two that have their
+    // own workspace on DP-2. A later rule can't unset open-on-output, so the
+    // exclusions have to happen here.
+    window-rule {
         match at-startup=true
+        exclude app-id="^Spotify$"
+        exclude app-id="^vesktop$"
         open-on-output "DP-1"
     }
 
     window-rule {
         match app-id="^Spotify$"
         open-on-workspace "spotify"
+        default-column-width { proportion 1.0; }
     }
 
     window-rule {
-        match app-id="^discord$"
+        match app-id="^vesktop$"
         open-on-workspace "discord"
-    }
-
-    window-rule {
-        match app-id="^obsidian$"
-        open-on-workspace "obsidian"
+        default-column-width { proportion 1.0; }
     }
 
     binds {
@@ -134,27 +126,40 @@ in
         Mod+M { focus-monitor-next; }
         Mod+Shift+M { move-workspace-to-monitor-next; }
 
-        // Fixed workspace anchors — always the same key, no matter what else is open.
-        Mod+1 { focus-workspace "main"; }
-        Mod+2 { focus-workspace "browser"; }
-        Mod+3 { focus-workspace "sec"; }
-        Mod+7 { focus-workspace "obsidian"; }
-        Mod+8 { focus-workspace "spotify"; }
-        Mod+9 { focus-workspace "discord"; }
+        // Workspaces by index on the focused monitor.
+        Mod+1 { focus-workspace 1; }
+        Mod+2 { focus-workspace 2; }
+        Mod+3 { focus-workspace 3; }
+        Mod+4 { focus-workspace 4; }
+        Mod+5 { focus-workspace 5; }
+        Mod+6 { focus-workspace 6; }
+        Mod+7 { focus-workspace 7; }
+        Mod+8 { focus-workspace 8; }
+        Mod+9 { focus-workspace 9; }
 
-        // Move window to fixed workspace anchors
-        Mod+Shift+1 { move-window-to-workspace "main"; }
-        Mod+Shift+2 { move-window-to-workspace "browser"; }
-        Mod+Shift+3 { move-window-to-workspace "sec"; }
-        Mod+Shift+7 { move-window-to-workspace "obsidian"; }
-        Mod+Shift+8 { move-window-to-workspace "spotify"; }
-        Mod+Shift+9 { move-window-to-workspace "discord"; }
+        Mod+Shift+1 { move-window-to-workspace 1; }
+        Mod+Shift+2 { move-window-to-workspace 2; }
+        Mod+Shift+3 { move-window-to-workspace 3; }
+        Mod+Shift+4 { move-window-to-workspace 4; }
+        Mod+Shift+5 { move-window-to-workspace 5; }
+        Mod+Shift+6 { move-window-to-workspace 6; }
+        Mod+Shift+7 { move-window-to-workspace 7; }
+        Mod+Shift+8 { move-window-to-workspace 8; }
+        Mod+Shift+9 { move-window-to-workspace 9; }
+
+        // Second monitor anchors.
+        Mod+Y { focus-workspace "discord"; }
+        Mod+U { focus-workspace "spotify"; }
+        Mod+Shift+Y { move-window-to-workspace "discord"; }
+        Mod+Shift+U { move-window-to-workspace "spotify"; }
 
         // Step through whatever else is on the focused monitor.
         Mod+H { focus-workspace-up; }
         Mod+L { focus-workspace-down; }
-        Mod+Shift+H { move-workspace-up; }
-        Mod+Shift+L { move-workspace-down; }
+        Mod+Shift+H { move-window-to-workspace-up; }
+        Mod+Shift+L { move-window-to-workspace-down; }
+        Mod+Ctrl+H { move-workspace-up; }
+        Mod+Ctrl+L { move-workspace-down; }
     }
   '';
 }

@@ -19,7 +19,10 @@
 
       ./virt.nix
 
+      ./vpn.nix
+
 			#./disks.nix
+      ./programs/stremio.nix
 
       ./programs/streamdeck-ui.nix
     ];
@@ -152,7 +155,7 @@
     bottles
     xwayland-satellite
 
-    wowup-cf
+    piper
 
     # Development
     opencode
@@ -170,6 +173,7 @@
   };
   programs.gamescope = {
     enable = true;
+    capSysNice = false;
   };
   programs.steam = {
     enable = true;
@@ -180,6 +184,12 @@
   };
   programs.nix-ld.enable = true;
   services.flatpak.enable = true;
+  services.ratbagd.enable = true; # for steelseries mice / Piper
+
+  # SSH Agent
+  # programs.ssh.startAgent = true;
+  services.gnome.gcr-ssh-agent.enable = true;
+
 
 
   # List services that you want to enable:

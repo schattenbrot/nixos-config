@@ -1,7 +1,7 @@
 {
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit",
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.eslint": "explicit",
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.fontFamily": "Fira Code",
@@ -12,7 +12,7 @@
   "update.mode": "none",
   "workbench.activityBar.location": "top",
   "workbench.colorCustomizations": {
-    "editorRuler.foreground": "#ffbbff"
+    "editorRuler.foreground": "#ffbbff",
   },
   "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.editor.enablePreview": false,
@@ -33,24 +33,25 @@
   "javascript.preferences.importModuleSpecifier": "non-relative",
 
   "[go]": {
-    "editor.insertSpaces": true,
-    "editor.defaultFormatter": "golang.go"
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "golang.go",
   },
   "[html]": {
     "editor.tabSize": 2,
-    "prettier.printWidth": 120
+    "prettier.printWidth": 120,
   },
   "[json]": {
     "prettier.printWidth": 120,
     "prettier.tabWidth": 2,
-    "prettier.useTabs": false
+    "prettier.useTabs": false,
   },
   "vim.handleKeys": {
     "<C-p>": false,
     "<C-d>": true,
     "<C-s>": false,
     "<C-z>": false,
-    "<C-i>": false
+    "<C-i>": false,
   },
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
@@ -62,11 +63,18 @@
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.autoIndent": "advanced",
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+    "editor.defaultFormatter": "redhat.vscode-yaml",
   },
   "[github-actions-workflow]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+    "editor.defaultFormatter": "redhat.vscode-yaml",
   },
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1"
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml",
+  ],
+  "git.openRepositoryInParentFolders": "never",
 }

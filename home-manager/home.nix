@@ -1,15 +1,25 @@
 { config, pkgs, lib, ... }:
 
+let
+  unstable = import <nixos-unstable> {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+
+in
 {
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
 
   imports = [
+    programs/direnv.nix
     programs/fish.nix
     programs/git.nix
     programs/kitty.nix
     programs/neovim/default.nix
     programs/obsidian.nix
+    programs/t3code.nix
+    programs/vesktop.nix
 		programs/vscode/default.nix
     programs/wofi.nix
     services/mako.nix
@@ -45,12 +55,10 @@
       brave
 
       # Entertainment
-      discord
       spotify
 
       # System
       htop
-      direnv
       grc
       hyprpaper
       awww
@@ -66,6 +74,9 @@
 
       # Gaming
       lutris
+      mgba
+      protontricks
+
 
       snixembed
     ];
