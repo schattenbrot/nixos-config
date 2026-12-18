@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 let
   terminal = "kitty";
-  graphicalFileManager = "dolphin";
+  graphicalFileManager = "thunar";
   browser = "firefox";
-  menu = "env DRI_PRIME=1 wofi --gtk-dark --show drun";
+  menu = "wofi --gtk-dark --show drun";
   passwordManager = "1password --silent";
   wallpaper = "/home/ellychan/Documents/Images/neko_ruby.png";
 in
@@ -95,6 +95,48 @@ in
         match app-id="^vesktop$"
         open-on-workspace "discord"
         default-column-width { proportion 1.0; }
+        open-maximized false
+        open-fullscreen false
+        open-maximized-to-edges false
+    }
+
+    window-rule {
+        match app-id="^awakened-poe-trade$"
+        open-floating true
+        open-fullscreen false
+        open-maximized false
+        open-focused false
+        draw-border-with-background false
+        default-floating-position x=0 y=0 relative-to="top-left"
+        default-column-width { proportion 1.0; }
+        default-window-height { proportion 1.0; }
+
+        border {
+            off
+        }
+
+        focus-ring {
+            off
+        }
+
+        shadow {
+            off
+        }
+    }
+
+    // Path of Exile: fill the screen without real fullscreen, so floating
+    // windows (the Awakened PoE Trade overlay) can draw on top of it.
+    window-rule {
+        match app-id="^steam_app_238960$"
+        open-fullscreen false
+        open-maximized-to-edges true
+    }
+
+    // Nested X server used by `poe-session` (Steam + PoE + APT overlay).
+    window-rule {
+        match app-id="^org\\.freedesktop\\.Xwayland$"
+        open-on-output "DP-1"
+        open-fullscreen true
     }
 
     binds {

@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 let
   terminal = "kitty";
-  graphicalFileManager = "dolphin";
+  graphicalFileManager = "thunar";
   browser = "firefox";
-  menu = "env DRI_PRIME=1! wofi --gtk-dark --show drun";
+  menu = "wofi --gtk-dark --show drun";
   passwordManager = "1password";
 
 in

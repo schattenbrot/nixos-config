@@ -15,14 +15,17 @@ in
     programs/direnv.nix
     programs/fish.nix
     programs/git.nix
+    programs/gtk.nix
     programs/kitty.nix
     programs/neovim/default.nix
     programs/obsidian.nix
+    programs/poe-session.nix
     programs/t3code.nix
     programs/vesktop.nix
 		programs/vscode/default.nix
     programs/wofi.nix
     services/mako.nix
+    services/udiskie.nix
     services/zoxide.nix
     wm/hyprland.nix
     wm/niri.nix

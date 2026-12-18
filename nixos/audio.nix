@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+	environment.systemPackages = with pkgs; [
+		pulseaudio
+	];
+
 	services.pipewire = {
 		enable = true;
 		pulse.enable = true;
@@ -25,7 +29,27 @@
 				}
 			];
 		};
-	};
+
+    # Dedicated audio output for PoE2
+    extraConfig.pipewire-pulse."99-poe2.conf" = {
+      "stream.rules" = [
+        {
+          matches = [
+            {
+              "application.name" = "PathOfExileSteam.exe";
+            }
+          ];
+
+          actions = {
+            update-props = {
+              "target.object" = "alsa_output.usb-Focusrite_Vocaster_One_USB_V12KPF62A086B0-00.analog-surround-40";
+              "node.follow-default-target" = false;
+            };
+          };
+        }
+      ];
+    };
+  };
 
 	# Enable RTKit
 	security.rtkit.enable = true;
@@ -34,14 +58,14 @@
     options snd-hda-intel model=auto
 	'';
 	boot.blacklistedKernelModules = [
-  "snd_soc_avs"
-  "snd_soc_hda_codec"
-  "snd_soc_core"
-  "snd_intel_dspcfg" # optional, only if it keeps binding DSP
-  "snd_sof_pci"
-  "snd_sof_intel_hda_common"
-  "snd_sof_intel_bdw"
-  "snd_sof_intel_hda"
-  "snd_sof"
-];
+	  "snd_soc_avs"
+	  "snd_soc_hda_codec"
+	  "snd_soc_core"
+	  "snd_intel_dspcfg" # optional, only if it keeps binding DSP
+	  "snd_sof_pci"
+	  "snd_sof_intel_hda_common"
+	  "snd_sof_intel_bdw"
+	  "snd_sof_intel_hda"
+	  "snd_sof"
+	];
 }

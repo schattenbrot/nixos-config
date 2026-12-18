@@ -25,6 +25,10 @@
       ./programs/stremio.nix
 
       ./programs/streamdeck-ui.nix
+
+      ./programs/thunar.nix
+
+      ./programs/poe-waytrade.nix
     ];
 
   # Bootloader.
@@ -121,6 +125,8 @@
     packages = with pkgs; [];
     shell = pkgs.fish;
   };
+  # Move conflicting files aside (*.hm-backup) instead of failing activation.
+  home-manager.backupFileExtension = "hm-backup";
   home-manager.users.ellychan = import /home/ellychan/nixos-config/home-manager/home.nix;
 
   # Allow unfree packages
@@ -146,6 +152,7 @@
     appimage-run
     freetype
     fontconfig
+    jq
 
     melonDS
 
